@@ -2354,6 +2354,51 @@ def plot_marker_genes_pseudobulk(
         adata.uns.pop(f"{cnn_groupby}_colors", None)
 
 
+def _filtered_marker_tables_by_group(adata, block: dict, groupby: str) -> dict[str, pd.DataFrame] | None:
+    """Resolve table identities without altering serialized keys or biological labels."""
+    tables = block.get("filtered_by_group")
+    if not isinstance(tables, dict) or not tables:
+        return None
+    fields = getattr(getattr(block.get("names"), "dtype", None), "names", None)
+    canonical = set(fields) if fields else set(adata.obs[groupby].astype(str))
+    keymap = adata.uns.get("__scomnom_keymap__", {})
+    keymap = keymap.get("safe_to_original", {}) if isinstance(keymap, dict) else {}
+    keymap = keymap if isinstance(keymap, dict) else {}
+    keys = [str(k) for k in tables]
+    if len(set(keys)) != len(keys):
+        raise ValueError("Filtered marker keys are not unique as strings")
+
+    mapped = {k: str(keymap.get(k, k)) for k in keys}
+    if set(keys) == canonical:
+        fallback = {k: k for k in keys}
+    elif len(set(mapped.values())) == len(keys) and set(mapped.values()) == canonical:
+        fallback = mapped
+    else:
+        fallback = {}
+        for key in keys:
+            candidates = {g for g in (key, mapped[key]) if g in canonical}
+            if len(candidates) == 1:
+                fallback[key] = candidates.pop()
+
+    resolved = {}
+    for stored_key, table in tables.items():
+        if not isinstance(table, pd.DataFrame):
+            raise ValueError(f"Filtered marker table {stored_key!r} is not a DataFrame")
+        if not table.empty and "group" in table.columns:
+            groups = table["group"].dropna().astype(str).unique()
+            if len(groups) != 1 or table["group"].isna().any():
+                raise ValueError(f"Filtered marker table {stored_key!r} has conflicting group identities")
+            group = str(groups[0])
+        else:
+            group = fallback.get(str(stored_key))
+        if group not in canonical:
+            raise ValueError(f"Cannot resolve filtered marker group {stored_key!r} against stored group identifiers")
+        if group in resolved:
+            raise ValueError(f"Multiple filtered marker tables resolve to group {group!r}")
+        resolved[group] = table
+    return resolved
+
+
 def plot_marker_genes_ranksum(
     adata,
     *,
@@ -2384,6 +2429,31 @@ def plot_marker_genes_ranksum(
     from pathlib import Path
     from scanpy.get import rank_genes_groups_df
 
+    block = adata.uns.get(str(markers_key), None)
+    if not isinstance(block, dict) or not block:
+        return
+    filtered_by_group = _filtered_marker_tables_by_group(adata, block, str(groupby))
+
+    def _display_label(c: str) -> str:
+        raw = str(c)
+        if isinstance(display_map, dict):
+            if raw in display_map:
+                return str(display_map.get(raw, raw))
+            token = _extract_cnn_label(raw)
+            if token in display_map:
+                return str(display_map.get(token, raw))
+        return raw
+
+    def _safe_stem(c: str) -> str:
+        return io_utils.sanitize_identifier(str(c))
+
+    if filtered_by_group is not None:
+        labels = [_display_label(g) for g in filtered_by_group]
+        stems = [_safe_stem(label) for label in labels]
+        tokens = [_extract_cnn_label(label) for label in labels]
+        if len(set(stems)) != len(stems) or len(set(tokens)) != len(tokens):
+            raise ValueError("Marker plot group labels collide; provide distinct display labels with unique codes")
+
     _normalize_scanpy_groupby_colors(adata, str(display_groupby or groupby))
     cnn_groupby = None
     cnn_legend_map: dict[str, str] = {}
@@ -2406,16 +2476,10 @@ def plot_marker_genes_ranksum(
     d_umap = figroot / "umap"
     d_heat = figroot / "heatmap"
 
-    block = adata.uns.get(str(markers_key), None)
-    if not isinstance(block, dict) or not block:
-        return
-
     # ----------------------------
     # Resolve groups robustly
     # ----------------------------
-    filtered_by_group = None
-    if "filtered_by_group" in block and isinstance(block["filtered_by_group"], dict) and block["filtered_by_group"]:
-        filtered_by_group = block["filtered_by_group"]
+    if filtered_by_group is not None:
         groups = [str(k) for k in filtered_by_group.keys()]
     else:
         # fallback: derive from obs[groupby] (robust even if scanpy payload is odd)
@@ -2481,22 +2545,6 @@ def plot_marker_genes_ranksum(
 
         d["gene"] = d["gene"].astype(str)
         return d
-
-    def _display_label(c: str) -> str:
-        raw = str(c)
-        if isinstance(display_map, dict):
-            if raw in display_map:
-                return str(display_map.get(raw, raw))
-            token = _extract_cnn_label(raw)
-            if token in display_map:
-                return str(display_map.get(token, raw))
-        return raw
-
-    def _safe_stem(c: str) -> str:
-        try:
-            return io_utils.sanitize_identifier(str(c))
-        except Exception:
-            return str(c)
 
     genes_by_cluster: dict[str, list[str]] = {}
 
