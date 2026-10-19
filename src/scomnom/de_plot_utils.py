@@ -946,6 +946,8 @@ def volcano(
       - lfc_col (default 'log2FoldChange')
 
     Labels: chosen among significant genes by (padj asc, |lfc| desc), up to top_label_n.
+    Zero adjusted p-values are displayed at a floor of 1e-300 without changing
+    the input table. Invalid p-values and non-finite fold changes are omitted.
     """
     if df_de is None or df_de.empty:
         # Still return an empty figure (helps orchestrator save placeholder)
@@ -982,9 +984,9 @@ def volcano(
             savefig_kwargs=savefig_kwargs,
             default_stem="volcano",
         )
-    plot_mask = (tmp[padj_col].to_numpy(dtype=float) > 0) & np.isfinite(
-        tmp[padj_col].to_numpy(dtype=float)
-    )
+    pvalues = tmp[padj_col].to_numpy(dtype=float)
+    plot_mask = (pvalues >= 0) & (pvalues <= 1) & np.isfinite(pvalues)
+    plot_mask &= np.isfinite(tmp[lfc_col].to_numpy(dtype=float))
     tmp_plot = tmp.loc[plot_mask].copy()
     tmp_plot = tmp_plot[tmp_plot[padj_col] <= float(padj_thresh)].copy()
     if tmp_plot.empty:
