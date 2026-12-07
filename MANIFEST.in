@@ -8,3 +8,5 @@ include locks/linux-64-conda.explicit.txt
 include locks/linux-64-conda.artifacts.json
 include changelog.md
 include docs/installation.md
+
+recursive-include docs/tutorials *.md *.py *.tsv *.json *.png *.pdf

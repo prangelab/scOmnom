@@ -81,3 +81,11 @@ def test_guides_include_both_installation_stages():
         assert "micromamba create -n scOmnom_env --file locks/linux-64-conda.explicit.txt" in doc
         assert "python -m pip install -r requirements_linux.txt" in doc
         assert "pip install -c constraints_linux.txt ." in doc
+
+
+def test_epoch_url_retains_literal_artifact_filename():
+    item = next(p for p in read_lock()["packages"] if p["name"] == "x264")
+    assert item["version"] == "1!161.3030"
+    assert urlsplit(item["url"]).path.rsplit("/", 1)[-1] == "x264-1!161.3030-h7f98852_1.tar.bz2"
+    assert item["sha256"] == "d8b0b52d1239536889b410d2eef380e9812f5ccc5e28dcc2675abb092f1b1155"
+    assert item["md5"] == "4c9106542ee02c991b64b575ca4ea029"

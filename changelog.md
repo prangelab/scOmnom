@@ -2,9 +2,20 @@
 
 All notable changes to this project will be documented in this file.
 
-## Unreleased
+## 0.9.1 [07-12-2026]
 
-- preserve cluster-round order after Zarr/H5AD reload when appending or activating rounds; reject malformed order metadata without erasing history, and respect serialized round order in native clustering reports
+Maintenance release used for the co-author tutorial review. Scientific defaults and dependencies are unchanged.
+
+- retain the literal x264 epoch filename in the Linux Conda lock without changing the pinned artifact
+- preserve serialized clustering-round order through reload, subset refinement and activation
+- retain valid zero-adjusted-p rows in native volcano plots
+- resolve saved marker groups explicitly and retain every heatmap gene block after reload
+- export finite LIANA circos aesthetics for constant edge and node weights
+- include outside legends in API figure exports while preserving explicit export overrides
+- provide checksum-verified PBMC10k raw/CellBender and Kang GEO preparation helpers, reviewed mappings and the updated Kang tutorial
+- resolve refinement subset selections to Cnn display codes
+
+The legacy empty tagged H5AD table limitation, additional input-folder/QC repairs, and remaining installation/presentation follow-up are tracked for 0.9.2. Older outputs keep their original candidate provenance. This release does not claim a fresh full reader replay.
 
 ## 0.9.0 [15-10-2026]
 

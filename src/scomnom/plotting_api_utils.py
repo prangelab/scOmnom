@@ -183,6 +183,7 @@ def _save_artifacts_to_file(
             return
         kwargs = dict(art.savefig_kwargs) if isinstance(art.savefig_kwargs, dict) else {}
         kwargs.setdefault("format", ext)
+        kwargs.setdefault("bbox_inches", "tight")
         fig.savefig(out, **kwargs)
         return
 
@@ -194,6 +195,7 @@ def _save_artifacts_to_file(
         outfile = out.parent / f"{base}__{art.stem}.{ext}"
         kwargs = dict(art.savefig_kwargs) if isinstance(art.savefig_kwargs, dict) else {}
         kwargs.setdefault("format", ext)
+        kwargs.setdefault("bbox_inches", "tight")
         fig.savefig(outfile, **kwargs)
 
 

@@ -6,7 +6,8 @@ from functools import wraps
 from pathlib import Path
 from typing import Dict, Sequence, Mapping, Iterable, List, Any
 import ast
-from matplotlib.patches import Patch
+from matplotlib.patches import Patch, FancyArrowPatch
+from matplotlib.collections import PathCollection
 
 import logging
 from sklearn.metrics import silhouette_samples
@@ -7211,6 +7212,8 @@ def _make_liana_circos_figure(
     if node_color_map:
         adata_plot.uns[f"{groupby}_colors"] = [node_color_map.get(node, "#5b7fa3") for node in nodes]
     adata_plot.uns["liana_res"] = circ
+    edge_width_scale = (1.0, 5.0)
+    node_size_scale = (100.0, 400.0)
     try:
         with warnings.catch_warnings():
             warnings.filterwarnings(
@@ -7234,10 +7237,24 @@ def _make_liana_circos_figure(
                 figure_size=figure_size,
                 node_label_size=10,
                 edge_alpha=0.6,
+                edge_width_scale=edge_width_scale,
+                node_size_scale=node_size_scale,
             )
     except Exception as e:
         LOGGER.warning("plot_liana_circos: LIANA circle_plot failed: %s", e)
         return None
+    # LIANA's min-max scaling divides by zero for constant edge/node weights.
+    arrows = [patch for patch in ax.patches if isinstance(patch, FancyArrowPatch)]
+    if arrows and all(np.isnan(patch.get_linewidth()) for patch in arrows):
+        LOGGER.warning("plot_liana_circos: constant edge weights; using uniform linewidths")
+        for patch in arrows:
+            patch.set_linewidth(sum(edge_width_scale) / 2.0)
+    for collection in ax.collections:
+        if isinstance(collection, PathCollection):
+            sizes = collection.get_sizes()
+            if sizes.size and np.isnan(sizes).all():
+                LOGGER.warning("plot_liana_circos: constant node weights; using uniform node sizes")
+                collection.set_sizes(np.full(sizes.shape, sum(node_size_scale) / 2.0))
     fig = ax.figure
     ax.set_title(title or "LIANA circos")
     fig.tight_layout()

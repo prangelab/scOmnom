@@ -2,6 +2,13 @@
 
 These rules are persistent for all threads and apply across the whole project.
 
+## Maintenance release preparation
+
+- Preserve immutable v0.9.0 tags, artifacts and historical evidence.
+- Version 0.9.1 is the Python 3.11 co-author tutorial-review package. Version 0.9.2 is the manuscript-submission target after review. Dependencies and scientific defaults remain unchanged.
+- The user publishes releases manually. Agents may prepare and validate source, distributions, checksums and release notes. Do not publish, create/push release tags, merge release changes or seek publishing credentials.
+- Keep development, Python migration and spatial features outside this maintenance package.
+
 ## Data IO (mandatory)
 - All dataset loading must go through `load_dataset()` in `src/scomnom/io_utils.py`.
 - All dataset saving must go through `save_dataset()` in `src/scomnom/io_utils.py`.

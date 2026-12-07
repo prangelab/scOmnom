@@ -257,6 +257,8 @@ Returns:
 
 ## Module `scomnom.plotting`
 
+Exports requested with `file=...` include legends and other artists outside the initial figure canvas.
+
 ### `plot_decoupler_payload`
 
 Signature:

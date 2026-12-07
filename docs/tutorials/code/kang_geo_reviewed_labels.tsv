@@ -1,0 +1,24 @@
+C00	CD14 monocytes
+C01	CD14 monocytes, IFN-high
+C02	TNK_C00: Tcm/Naive helper T cells
+C03	TNK_C01: Tcm/Naive cytotoxic T cells
+C04	CCR7+ IL7R+ T cells
+C05	Global_C06: B cells
+C06	Global_C07: B cells
+C07	CCR7+ IL7R+ T cells, IFN-high
+C08	Global_C09: CD16+ NK cells
+C09	TNK_C04: Tem/Effector helper T cells
+C10	Global_C10: CD16+ NK cells
+C11	TNK_C05: Tcm/Naive cytotoxic T cells
+C12	Global_C11: Non-classical monocytes
+C13	Global_C12: Non-classical monocytes
+C14	CCR7+ IL7R+ T cells
+C15	TNK_C07: Tcm/Naive helper T cells
+C16	GZMK+ CD8 T cells, IFN-high
+C17	T cells, heat-shock-high
+C18	TNK_C10: Tcm/Naive helper T cells
+C19	GZMK+ CD8 T cells
+C20	TNK_C12: Tcm/Naive helper T cells
+C21	HLA-II-high myeloid APCs
+C22	T/platelet mixed
+C23	pDCs, IFN-high

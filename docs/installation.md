@@ -3,7 +3,7 @@
 Clone the repository and enter the project directory:
 
 ```bash
-git clone https://github.com/prangelab/scOmnom.git
+git clone --branch v0.9.1 https://github.com/prangelab/scOmnom.git
 cd scOmnom
 ```
 
@@ -34,6 +34,8 @@ The lock records public artifact URLs and MD5 checksums in the standard
 `locks/linux-64-conda.artifacts.json` additionally records SHA256 checksums and
 package identities for independent archive verification. The explicit-file
 command checks its MD5 entries, not the companion JSON's SHA256 entries.
+
+The x264 URL retains the literal `!` in its epoch-version filename so Conda can match its extracted cache record. The package version, build and checksums are unchanged.
 
 The lock covers the **Conda base**, not the complete environment. The subsequent
 pip stage uses the same requirements as the Linux YAML and the existing

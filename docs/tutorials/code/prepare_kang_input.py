@@ -1,4 +1,10 @@
-"""Stage checksum-pinned Kang batch-2 processed counts for scOmnom."""
+"""Download Kang GEO matrices and group published singlets by donor/condition.
+
+Batch 2 has two pooled captures, ctrl and stim, containing eight donors each.
+Published genetic donor assignments define sixteen analytical samples. The
+script uses those assignments and preserves full barcodes. It does not infer
+new donors, import published cell-type labels, run CellBender or perform QC.
+"""
 
 from __future__ import annotations
 
@@ -7,10 +13,13 @@ from contextlib import contextmanager
 from datetime import datetime, timezone
 import gzip
 import hashlib
+import importlib.metadata
 import io
 import json
+import os
 from pathlib import Path
 import shutil
+import sys
 import tarfile
 import tempfile
 import urllib.request
@@ -67,7 +76,9 @@ def acquire(source_dir: Path, download: bool) -> list[dict]:
                 print(f"Downloading {name}", flush=True)
                 with partial.open("xb") as handle:
                     created = True
-                    with urllib.request.urlopen(BASE_URL + name, timeout=120) as response:
+                    request = urllib.request.Request(BASE_URL + name,
+                        headers={"User-Agent": "Mozilla/5.0 scOmnom-tutorial/1.0"})
+                    with urllib.request.urlopen(request, timeout=120) as response:
                         written = 0
                         while block := response.read(1024 * 1024):
                             written += len(block)
@@ -75,7 +86,8 @@ def acquire(source_dir: Path, download: bool) -> list[dict]:
                                 raise ValueError(f"Unexpected download size: {name}")
                             handle.write(block)
                 verify_source(partial, size, digest)
-                partial.rename(path)
+                os.link(partial, path)
+                partial.unlink()
             except BaseException:
                 # Remove only this invocation's partial download.
                 if created:
@@ -239,6 +251,12 @@ def prepare(source_dir: Path, output_dir: Path, *, download=False):
             "filtered_sample_dir": "kang_ifnb_10x", "metadata_tsv": "metadata.tsv",
             "author_annotations_used": ["donor assignment", "condition", "multiplets == singlet"],
             "author_annotations_not_exported": ["cell", "cluster", "tsne1", "tsne2"],
+            "donor_assignment_method": "Published genetic demultiplexing, joined by condition and exact full barcode",
+            "paired_donors": sorted(samples["donor_id"].unique().tolist()),
+            "original_pooled_captures": {"ctrl": "GSM2560248", "stim": "GSM2560249"},
+            "preparation_script_sha256": sha256(Path(__file__)),
+            "runtime": {"python": sys.version, "packages": {
+                name: importlib.metadata.version(name) for name in ("numpy", "pandas", "scipy")}},
             "output_files": files}
         (staging / "staging_manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
         if output_dir.exists():
@@ -256,7 +274,7 @@ def main():
     parser.add_argument("--output-dir", type=Path, default=Path("input"))
     parser.add_argument("--download", action="store_true", help="Download missing pinned processed GEO files; otherwise operate offline.")
     args = parser.parse_args()
-    manifest = prepare(args.source_dir.resolve(), args.output_dir.resolve(), download=args.download)
+    manifest = prepare(args.source_dir.expanduser().resolve(), args.output_dir.expanduser().resolve(), download=args.download)
     print(json.dumps({key: manifest[key] for key in ("n_cells", "n_genes", "n_samples", "n_donors", "total_counts", "nnz")}, indent=2))
 
 

@@ -1,0 +1,15 @@
+C00	Global_C00: Intermediate macrophages
+C03	Global_C03: Unknown
+C08	Global_C08: Unknown
+C07	Global_C07: B cells
+C12	Global_C12: Non-classical monocytes
+C05	Global_C05: Tcm/Naive cytotoxic T cells
+C10	Global_C10: CD16+ NK cells
+C13	Global_C13: Unknown
+C04	Global_C04: Unknown
+C06	Global_C06: B cells
+C09	Global_C09: CD16+ NK cells
+C11	Global_C11: Non-classical monocytes
+C01	Global_C01: Intermediate macrophages
+C02	Global_C02: Tcm/Naive helper T cells
+C14	Global_C14: Unknown

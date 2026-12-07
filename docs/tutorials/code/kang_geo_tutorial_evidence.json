@@ -1,0 +1,166 @@
+{
+  "shape": [
+    11187,
+    12428
+  ],
+  "DE": [
+    {
+      "population": "T cells",
+      "tested_genes": 540,
+      "fdr_lt_005": 280,
+      "higher_in_stim": 135
+    },
+    {
+      "population": "CD14 monocytes",
+      "tested_genes": 915,
+      "fdr_lt_005": 766,
+      "higher_in_stim": 386
+    },
+    {
+      "population": "B cells",
+      "tested_genes": 625,
+      "fdr_lt_005": 223,
+      "higher_in_stim": 136
+    },
+    {
+      "population": "NK cells",
+      "tested_genes": 538,
+      "fdr_lt_005": 206,
+      "higher_in_stim": 122
+    },
+    {
+      "population": "FCGR3A monocytes",
+      "tested_genes": 1023,
+      "fdr_lt_005": 423,
+      "higher_in_stim": 282
+    }
+  ],
+  "global_clustering": {
+    "BISC_resolution": 0.4,
+    "BISC_groups": 16,
+    "compacted_groups": 15,
+    "merged_group": "C01"
+  },
+  "IFN_genes": {
+    "checks": 40,
+    "tested": 40,
+    "higher_in_stim": 40,
+    "fdr_lt_005": 40
+  },
+  "IFN_activities": {
+    "checks": 25,
+    "higher_in_stim": 25,
+    "fdr_lt_005": 15
+  },
+  "pathways": {
+    "contrast_rows": 11400,
+    "ok": 9070,
+    "fdr_lt_005": 512
+  },
+  "pooled_liana": {
+    "ctrl": 1468,
+    "stim": 2046
+  },
+  "paired_liana": {
+    "lr_edge": {
+      "eligible_tests": 208,
+      "fdr_lt_005": 127,
+      "higher_in_stim": 85
+    },
+    "route": {
+      "eligible_tests": 69,
+      "fdr_lt_005": 44,
+      "higher_in_stim": 25
+    }
+  },
+  "paired_candidates": 397,
+  "fine_DA": {
+    "GLM_condition_tests": 24,
+    "GLM_fdr_lt_005": 20,
+    "GLM_fits_with_warnings": 3,
+    "CLR_tests": 24,
+    "CLR_fdr_lt_005": 24,
+    "Milo_retained_neighborhoods": 653,
+    "Milo_coverage": {
+      "pair": "ctrl_vs_stim",
+      "level_ref": "ctrl",
+      "level_test": "stim",
+      "alpha": "0.05",
+      "n_tested_neighborhoods": "103",
+      "n_significant_neighborhoods": "93",
+      "n_cells_in_contrast": "11187",
+      "n_regions": "5",
+      "n_unique_significant_cells": "3913",
+      "fraction_unique_significant_cells": "0.3497809957986949",
+      "broad_coverage_fraction": "0.5",
+      "coverage_requires_review": "False",
+      "coverage_review_reason": "ok"
+    }
+  },
+  "fine_pooled_liana": {
+    "ctrl": 6076,
+    "stim": 11329
+  },
+  "fine_paired_liana": {
+    "candidates": 465,
+    "eligible_edges": 1,
+    "fdr_lt_005": 0
+  },
+  "fine_statistics": "52 existing tables relabeled, numerical values preserved, no model refitting",
+  "observed_rounds": {
+    "fine": "r5_tnk_reviewed",
+    "broad": "r6_broad_reviewed"
+  },
+  "reader_replay": "Not yet executed. Fresh route omits the exploratory broad round.",
+  "sources_sha256": {
+    "MANUSCRIPT/STAR_COMPANION/ASSETS/input_preparation_20261120/kang_geo_reviewed_annotation_20261124/run_archive/de/29651491/results/de/tables/de_r6_broad_reviewed_round1/pseudobulk_based/condition_within_cluster__condition/condition_within_cluster__C00__ctrl_vs_stim.csv": "b9757bee78701fc65649a55ec8dfe93af252ff565b98b5aee782a6f6d731507d",
+    "MANUSCRIPT/STAR_COMPANION/ASSETS/input_preparation_20261120/kang_geo_reviewed_annotation_20261124/run_archive/de/29651491/results/de/tables/de_r6_broad_reviewed_round1/pseudobulk_based/condition_within_cluster__condition/condition_within_cluster__C01__ctrl_vs_stim.csv": "00d9b9e4b3c92ace3d41c1c361e12e6dec37d9b61ad199ba4463d33c8670b82d",
+    "MANUSCRIPT/STAR_COMPANION/ASSETS/input_preparation_20261120/kang_geo_reviewed_annotation_20261124/run_archive/de/29651491/results/de/tables/de_r6_broad_reviewed_round1/pseudobulk_based/condition_within_cluster__condition/condition_within_cluster__C02__ctrl_vs_stim.csv": "16a68124be9bc8337fd4d6d5083a43cf22c8518a7852b12bc51be6d8433fe474",
+    "MANUSCRIPT/STAR_COMPANION/ASSETS/input_preparation_20261120/kang_geo_reviewed_annotation_20261124/run_archive/de/29651491/results/de/tables/de_r6_broad_reviewed_round1/pseudobulk_based/condition_within_cluster__condition/condition_within_cluster__C03__ctrl_vs_stim.csv": "3d2002e44b2d6f6ac19fd6f720fb9f39f22ed86cb615e39df80be51e52d7d85e",
+    "MANUSCRIPT/STAR_COMPANION/ASSETS/input_preparation_20261120/kang_geo_reviewed_annotation_20261124/run_archive/de/29651491/results/de/tables/de_r6_broad_reviewed_round1/pseudobulk_based/condition_within_cluster__condition/condition_within_cluster__C04__ctrl_vs_stim.csv": "e92638c1fc17c383e72728c8b407c23f7f76513d5e57df3fd3a3fc359cff176b",
+    "MANUSCRIPT/STAR_COMPANION/ASSETS/input_preparation_20261120/kang_geo_reviewed_annotation_20261124/run_archive/pathways/29651492/results/pathways/tables/enrichment_sample_r6_broad_reviewed_round1/activity_contrasts.tsv": "c41324d55fc91062c23ec350aa14c1344dc81baec4b486b95a531c491eaa935f",
+    "MANUSCRIPT/STAR_COMPANION/ASSETS/input_preparation_20261120/kang_geo_reviewed_annotation_20261124/run_archive/paired_broad/29651494/results/paired_broad/tables/ccc_liana_r6_broad_reviewed_round1/paired_rescore/condition/liana_paired_lr_edge_effects.tsv": "26d8806ed647946262d308bdeea688957631b610a07e6c7f385ad5e4d86d0ba2",
+    "MANUSCRIPT/STAR_COMPANION/ASSETS/input_preparation_20261120/kang_geo_reviewed_annotation_20261124/run_archive/paired_broad/29651494/results/paired_broad/tables/ccc_liana_r6_broad_reviewed_round1/paired_rescore/condition/liana_paired_route_effects.tsv": "dc6504c28251ca054d55036e601367552fefc1163be3997e36c619be0d1bf3cb",
+    "MANUSCRIPT/STAR_COMPANION/ASSETS/input_preparation_20261120/kang_geo_reviewed_annotation_20261124/run_archive/paired_broad/29651494/candidates.tsv": "002a3aa4c298d53299e4ca3cac76ced050a7a381e919d3961f5ea845f87dd8bd",
+    "MANUSCRIPT/STAR_COMPANION/ASSETS/input_preparation_20261120/kang_geo_reviewed_annotation_20261124/run_archive/liana_broad/29651493/results/liana_broad/tables/ccc_liana_r6_broad_reviewed_round1/condition__condition/ctrl/liana_rank_aggregate.tsv": "580d12446a602a81925762e08f85535f916612c951665748a24bfea90a05551a",
+    "MANUSCRIPT/STAR_COMPANION/ASSETS/input_preparation_20261120/kang_geo_reviewed_annotation_20261124/run_archive/liana_broad/29651493/results/liana_broad/tables/ccc_liana_r6_broad_reviewed_round1/condition__condition/stim/liana_rank_aggregate.tsv": "8da0604bfbc32eda4d01c6b2e6646bb961a81a726f7b666a3423743ef4c763cc",
+    "MANUSCRIPT/STAR_COMPANION/ASSETS/input_preparation_20261120/kang_geo_reviewed_annotation_20261124/run_archive/fine_reuse/29651490/results/tables/reused_fine/da/da_r3_tnk_refined_round1/condition/composition_global_glm.tsv": "3f3482a95533107c3c3d1f183507490ca90733abb8ec767dbac41f7dd0e07513",
+    "MANUSCRIPT/STAR_COMPANION/ASSETS/input_preparation_20261120/kang_geo_reviewed_annotation_20261124/run_archive/fine_reuse/29651490/results/tables/reused_fine/da/da_r3_tnk_refined_round1/condition/composition_global_clr.tsv": "e46f3edb99bc8544a41e0d8228e82b68c24047e2931fadf2e8f138cd5fd07702",
+    "MANUSCRIPT/STAR_COMPANION/ASSETS/input_preparation_20261120/kang_geo_reviewed_annotation_20261124/run_archive/fine_reuse/29651490/results/tables/reused_fine/da/da_r3_tnk_refined_round1/condition/milo_coverage.tsv": "2bcdfd0bc98fe122b3869345f93c79bef68d2ec5c2c8b2d5387f75650d81585c",
+    "MANUSCRIPT/STAR_COMPANION/ASSETS/input_preparation_20261120/kang_geo_reviewed_annotation_20261124/run_archive/fine_reuse/29651490/results/tables/reused_fine/da/da_r3_tnk_refined_round1/condition/composition_milo_neighborhoods.tsv": "5b6d03b315d9c743a9e9c6c9a1b887647f4020265dbd2b2b2735f049dc3ecdd5",
+    "MANUSCRIPT/STAR_COMPANION/ASSETS/input_preparation_20261120/kang_geo_reviewed_annotation_20261124/run_archive/fine_reuse/29651490/results/tables/reused_fine/paired_fine/ccc_liana_r3_tnk_refined_round1/paired_rescore/condition/liana_paired_lr_edge_effects.tsv": "44d91675c01501c53ac67429e141f1dd7f3b903c75907fec65525521f526075f",
+    "MANUSCRIPT/STAR_COMPANION/ASSETS/input_preparation_20261120/kang_geo_resume_runtime_20261123/run_archive/paired_fine/29610747/candidates.tsv": "bd57545aced8e5db004b3e619b86f8419d1f59c9c974aca745385e8c34f9463e",
+    "MANUSCRIPT/STAR_COMPANION/ASSETS/kang_geo_tutorial_update_20261124/native_global_cluster/tables/cluster_and_annotate/r1_scANVI_compacted/compaction/group_membership.tsv": "ec82b6055cd4329b1c81a3afe064ca9b37c2e8c5014d36f1c88cf381bb8cbe58",
+    "MANUSCRIPT/STAR_COMPANION/ASSETS/input_preparation_20261120/kang_geo_reviewed_annotation_20261124/run_archive/fine_reuse/29651490/results/tables/reused_fine/liana_fine/ccc_liana_r3_tnk_refined_round1/condition__condition/ctrl/liana_rank_aggregate.tsv": "24b1b4a87bd7a477aa160950cd92a0d24ffb3cbee8834d3d16d3a7bdbf464ae6",
+    "MANUSCRIPT/STAR_COMPANION/ASSETS/input_preparation_20261120/kang_geo_reviewed_annotation_20261124/run_archive/fine_reuse/29651490/results/tables/reused_fine/liana_fine/ccc_liana_r3_tnk_refined_round1/condition__condition/stim/liana_rank_aggregate.tsv": "0d0e33cceb1b00542ebf556a94df23beb93d6ec7b552db313d37a6fa9592f287",
+    "MANUSCRIPT/STAR_COMPANION/ASSETS/input_preparation_20261120/kang_geo_reviewed_annotation_20261124/run_archive/broad/29651489/reviewed_cluster_labels.tsv": "68d053ad8c6249f12d03b70d3553986f58b1067e16cb87c47711835491f14d5e",
+    "MANUSCRIPT/STAR_COMPANION/ASSETS/input_preparation_20261120/marker_review_20261124/planned_cluster_to_broad.tsv": "2edc681a5c674326152c1fa288a19ca4f75e643d44347278dfcf956b08915486",
+    "MANUSCRIPT/STAR_COMPANION/ASSETS/input_preparation_20261120/kang_geo_resume_runtime_20261123/run_archive/merge/29610740/global_ids.tsv": "034619d1aacd7247628b52d93a71be166272d20f4abe1483e108b7ccb118d770",
+    "MANUSCRIPT/STAR_COMPANION/ASSETS/input_preparation_20261120/kang_geo_resume_runtime_20261123/run_archive/merge/29610740/tnk_auto.tsv": "66bd495893d29a98f7ad8640f7ed9a17ba30702a511e1d4c702e9fedfb2a54fa",
+    "MANUSCRIPT/STAR_COMPANION/ASSETS/input_preparation_20261120/kang_api_export_fix_20261124/run_archive/29654003/figures/png/reviewed_annotation/fine_umap.png": "fcd09d7f0a562c91e52a6b3cc8455ddac9a2eb333cd0d44304ed352e4a22ec90",
+    "MANUSCRIPT/STAR_COMPANION/ASSETS/input_preparation_20261120/kang_api_export_fix_20261124/run_archive/29654003/figures/pdf/reviewed_annotation/fine_umap.pdf": "363fc096395f6a9ce482876b493d7ed409bf2695d8415b5b8314da70ff4b0215",
+    "MANUSCRIPT/STAR_COMPANION/ASSETS/input_preparation_20261120/kang_api_export_fix_20261124/run_archive/29654003/figures/png/reviewed_annotation/broad_umap.png": "9d554c4db7098231edf1a8ed57d6b1e08a7ee040ab3902a149b49d738ea60fd3",
+    "MANUSCRIPT/STAR_COMPANION/ASSETS/input_preparation_20261120/kang_api_export_fix_20261124/run_archive/29654003/figures/pdf/reviewed_annotation/broad_umap.pdf": "f499134aa4aa76ae9e4f3dba4ddcad2a93d45a88d586d66ee79782d5c6b021b7",
+    "MANUSCRIPT/STAR_COMPANION/ASSETS/kang_geo_tutorial_update_20261124/native_global_cluster/figures/png/cluster_and_annotate_round1/r0_scANVI_BISC/clustering/clustering_resolution_sweep.png": "7f157f5681344cc3df3ac14923186e535030ee5517102fa9209be2d670b54c2e",
+    "MANUSCRIPT/STAR_COMPANION/ASSETS/kang_geo_tutorial_update_20261124/native_global_cluster/figures/pdf/cluster_and_annotate_round1/r0_scANVI_BISC/clustering/clustering_resolution_sweep.pdf": "383773f8cc58f2fc81c0b1e3963ef138598df973b62612c015a96b62705f64c2",
+    "MANUSCRIPT/STAR_COMPANION/ASSETS/kang_geo_tutorial_update_20261124/native_global_cluster/figures/png/cluster_and_annotate_round1/r0_scANVI_BISC/clustering/plateau_persistence.png": "d8f005554ffb368abe967ceef30cabf18f490751534dc05171f84b1b1e51fde9",
+    "MANUSCRIPT/STAR_COMPANION/ASSETS/kang_geo_tutorial_update_20261124/native_global_cluster/figures/pdf/cluster_and_annotate_round1/r0_scANVI_BISC/clustering/plateau_persistence.pdf": "59fab7f171d1554d4a45c8870fb2791740881f032cd88bc0181932099f56d32a",
+    "MANUSCRIPT/STAR_COMPANION/ASSETS/kang_geo_tutorial_update_20261124/native_global_cluster/figures/png/cluster_and_annotate_round1/r0_scANVI_BISC/clustering/cluster_tree.png": "5dda9b8b22b5894558eaba888c346f7ed11af6b1fc3d51a8aee57970642bffbd",
+    "MANUSCRIPT/STAR_COMPANION/ASSETS/kang_geo_tutorial_update_20261124/native_global_cluster/figures/pdf/cluster_and_annotate_round1/r0_scANVI_BISC/clustering/cluster_tree.pdf": "8efbe95db8ce47fe09c3c89dab4888de0501fb345988977690095b2f2341b2fd",
+    "MANUSCRIPT/STAR_COMPANION/ASSETS/input_preparation_20261120/kang_geo_reviewed_annotation_20261124/run_archive/de/29651491/results/de/figures/png/de_r6_broad_reviewed_round1/pseudobulk_DE/condition/ctrl_vs_stim/volcano/volcano_0_ctrl_vs_stim.png": "7fcda53312c837ff9812007c95f6421d5b27ea367de3c45b962af76559d24377",
+    "MANUSCRIPT/STAR_COMPANION/ASSETS/input_preparation_20261120/kang_geo_reviewed_annotation_20261124/run_archive/de/29651491/results/de/figures/pdf/de_r6_broad_reviewed_round1/pseudobulk_DE/condition/ctrl_vs_stim/volcano/volcano_0_ctrl_vs_stim.pdf": "8f43e879a21b9e5885cf294fcf530b68442157a2626525f491c8f8befb02c63a",
+    "MANUSCRIPT/STAR_COMPANION/ASSETS/input_preparation_20261120/kang_geo_reviewed_annotation_20261124/run_archive/de/29651491/results/de/figures/png/de_r6_broad_reviewed_round1/pseudobulk_DE/condition/ctrl_vs_stim/volcano/volcano_1_ctrl_vs_stim.png": "af9f995e2fc122449fcb84b588d3bd67dc66b2f4da209f3f3a4dee67f97c3ffb",
+    "MANUSCRIPT/STAR_COMPANION/ASSETS/input_preparation_20261120/kang_geo_reviewed_annotation_20261124/run_archive/de/29651491/results/de/figures/pdf/de_r6_broad_reviewed_round1/pseudobulk_DE/condition/ctrl_vs_stim/volcano/volcano_1_ctrl_vs_stim.pdf": "9e54bb332f33b52eb756ac9fb92260c12bd34592befe5e7550e45f1b791cb8fa",
+    "MANUSCRIPT/STAR_COMPANION/ASSETS/input_preparation_20261120/kang_geo_reviewed_annotation_20261124/run_archive/de/29651491/results/de/figures/png/de_r6_broad_reviewed_round1/pseudobulk_DE/condition/ctrl_vs_stim/volcano/volcano_2_ctrl_vs_stim.png": "a87f1b4314eff21e2e2ea7b1d318bec22e03e0579bc0bc6023ff40e3f33900e0",
+    "MANUSCRIPT/STAR_COMPANION/ASSETS/input_preparation_20261120/kang_geo_reviewed_annotation_20261124/run_archive/de/29651491/results/de/figures/pdf/de_r6_broad_reviewed_round1/pseudobulk_DE/condition/ctrl_vs_stim/volcano/volcano_2_ctrl_vs_stim.pdf": "ca3a5225b1b31e2e9686189af2e5bd791b73d1386d91be7da1e2f329a7f3be84",
+    "MANUSCRIPT/STAR_COMPANION/ASSETS/input_preparation_20261120/kang_geo_reviewed_annotation_20261124/run_archive/de/29651491/results/de/figures/png/de_r6_broad_reviewed_round1/pseudobulk_DE/condition/ctrl_vs_stim/volcano/volcano_3_ctrl_vs_stim.png": "424103bfe4c803b861e4347712466e82ca4c1a5cbb25f6f32f3c35d3e3fe9ae5",
+    "MANUSCRIPT/STAR_COMPANION/ASSETS/input_preparation_20261120/kang_geo_reviewed_annotation_20261124/run_archive/de/29651491/results/de/figures/pdf/de_r6_broad_reviewed_round1/pseudobulk_DE/condition/ctrl_vs_stim/volcano/volcano_3_ctrl_vs_stim.pdf": "fe58ebc69cd078d81c388691fa860c2f7cae8814e2f17c99937aebe72dd162fe",
+    "MANUSCRIPT/STAR_COMPANION/ASSETS/input_preparation_20261120/kang_geo_reviewed_annotation_20261124/run_archive/de/29651491/results/de/figures/png/de_r6_broad_reviewed_round1/pseudobulk_DE/condition/ctrl_vs_stim/volcano/volcano_4_ctrl_vs_stim.png": "13897d657c7d332d92fff8f43f87c28b60d10b07b5e90e2d16eee1fa81e4a465",
+    "MANUSCRIPT/STAR_COMPANION/ASSETS/input_preparation_20261120/kang_geo_reviewed_annotation_20261124/run_archive/de/29651491/results/de/figures/pdf/de_r6_broad_reviewed_round1/pseudobulk_DE/condition/ctrl_vs_stim/volcano/volcano_4_ctrl_vs_stim.pdf": "8a747c11d2040f0dd0296fbaa00268d81d4e23be5746f3508a5741a13e7bc57e",
+    "MANUSCRIPT/STAR_COMPANION/ASSETS/input_preparation_20261120/kang_geo_reviewed_annotation_20261124/run_archive/liana_broad/29651493/results/liana_broad/figures/png/ccc_liana_r6_broad_reviewed_round1/condition__condition/compare/liana_source_target_compare_mean_score_heatmap.png": "a89ff7f4c0be3d61e41c620dd18bfefccf65009e214e658c5959c80d5ac0cd58",
+    "MANUSCRIPT/STAR_COMPANION/ASSETS/input_preparation_20261120/kang_geo_reviewed_annotation_20261124/run_archive/liana_broad/29651493/results/liana_broad/figures/pdf/ccc_liana_r6_broad_reviewed_round1/condition__condition/compare/liana_source_target_compare_mean_score_heatmap.pdf": "3d28f0e5ce0b408e04c70c0c28fff08b79dc97f66f520e43002b743d54c9792f",
+    "MANUSCRIPT/STAR_COMPANION/ASSETS/input_preparation_20261120/kang_geo_reviewed_annotation_20261124/run_archive/paired_broad/29651494/results/paired_broad/figures/png/ccc_liana_r6_broad_reviewed_round1/paired_rescore/condition/liana_paired_lr_edge_strip_ctrl_vs_stim.png": "91e412ab589216466e0ee646ce67a991f054686755994e52d98507f63a68090d",
+    "MANUSCRIPT/STAR_COMPANION/ASSETS/input_preparation_20261120/kang_geo_reviewed_annotation_20261124/run_archive/paired_broad/29651494/results/paired_broad/figures/pdf/ccc_liana_r6_broad_reviewed_round1/paired_rescore/condition/liana_paired_lr_edge_strip_ctrl_vs_stim.pdf": "f6b5903279a1f41315c2cb65f5e57c532b0a6c820254b4ffaf70040b1bfe6207"
+  },
+  "builder_sha256": "450c4b15b2f02a6604f007fd9d56056901cbff640bf7995bb7587ff3da938b1a"
+}

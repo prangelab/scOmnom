@@ -63,7 +63,7 @@ def validate(adata, filtered, mapping, round_id, frozen_reference=None):
     if not (np.array_equal(actual.indptr, expected.indptr)
             and np.array_equal(actual.indices, expected.indices)
             and np.array_equal(actual.data, expected.data)):
-        raise ValueError("counts_raw differs from the aligned filtered checkpoint.")
+        raise ValueError("counts_raw differs from the filtered checkpoint.")
     info = adata.uns["cluster_rounds"][round_id]
     labels = adata.obs[info["labels_obs_key"]].astype(str)
     order = list(map(str, info["cluster_order"]))

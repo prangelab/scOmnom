@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from scomnom.io_utils import load_dataset
+from scomnom import load_dataset
 
 
 INCLUDE_PATTERNS = [
@@ -101,10 +101,14 @@ def main() -> None:
         mask = labels == cluster
         pretty_counts = pretty[mask].value_counts()
         top_pretty = str(pretty_counts.index[0]) if len(pretty_counts) else str(cluster)
+        display_code = re.match(r"^(C\d+)(?=:|\s|$)", top_pretty)
+        if display_code is None:
+            raise ValueError(f"Missing Cnn display code in label: {top_pretty!r}")
         selected = _is_target_label(top_pretty)
         rows.append(
             {
-                "cluster": str(cluster),
+                "cluster": display_code.group(1),
+                "native_cluster": str(cluster),
                 "n_cells": int(mask.sum()),
                 "top_pretty_label": top_pretty,
                 "selected_for_refinement": bool(selected),
